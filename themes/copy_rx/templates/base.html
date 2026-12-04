@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{ config.default_language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{% if config.description %}{{ config.description | trim }}{% endif %}{% endblock description %}">
+  <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ get_url(path='css/copy_rx.css') }}">
+  <script>
+    try { var t = localStorage.getItem('copy_rx_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  {%- set_global cp = "" %}
+  {%- if current_path is defined %}{% set_global cp = current_path %}{% endif %}
+  <header class="wrap">
+    <div class="topbar">
+      <a class="brand" href="{{ get_url(path='@/_index.md') }}">{{ config.title }}</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="{{ get_url(path='@/_index.md') }}"{% if cp == "/" %} aria-current="page"{% endif %}>首页</a>
+        <a href="{{ get_url(path='@/categories.md') }}"{% if cp == "/blog/categories/" %} aria-current="page"{% endif %}>分类</a>
+        <a href="{{ get_url(path='@/about/about.md') }}"{% if cp == "/about/" %} aria-current="page"{% endif %}>关于</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" type="button" title="切换明暗" aria-label="切换明暗">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% block content %}{% endblock content %}
+  </main>
+
+  <footer class="wrap">
+    <div class="footer">
+      <span>© {{ config.title }}</span>
+      <span>Built with Zola</span>
+    </div>
+  </footer>
+
+  <a class="to-top" id="to-top" href="#" title="返回顶部" aria-label="返回顶部">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('copy_rx_theme', root.dataset.theme); } catch (e) {}
+      });
+      var top = document.getElementById('to-top');
+      var onScroll = function () { top.classList.toggle('show', window.scrollY > 480); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

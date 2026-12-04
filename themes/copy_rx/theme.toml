@@ -1,0 +1,14 @@
+name = "copy_rx"
+description = "A minimal, monospace, list-first Zola theme, lightly inspired by the categories page of woooo.tech."
+license = "MIT"
+min_version = "0.22.0"
+
+# Defaults for the home / about pages.
+# Override any of them under [extra] in the site's config.toml.
+[extra]
+copy_rx_avatar = "https://q.qlogo.cn/g?b=qq&nk=378115229&s=100"
+copy_rx_github = "https://github.com/spn21"
+copy_rx_email = "mouzi2118@gmail.com"
+
+[author]
+name = "Local Theme"

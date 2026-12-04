@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{#- Written in the template subset shared by Tera v1 (Zola 0.22) and Tera v2 (Zola 0.23): no macros, no map/filter. -#}
+
+{% block content %}
+{%- set blog = get_section(path="blog/_index.md") %}
+{%- set_global total = 0 %}
+{%- for p in blog.pages %}
+  {%- if p.extra.draft is defined and p.extra.draft == false %}{% set_global total = total + 1 %}{% endif %}
+{%- endfor %}
+
+<section class="hero">
+  {%- if config.extra.copy_rx_avatar %}
+  <img class="avatar" src="{{ config.extra.copy_rx_avatar }}" alt="" width="64" height="64">
+  {%- endif %}
+  <div>
+    <h1>{{ config.title }}</h1>
+    {%- if config.description and config.description | trim != "" %}
+    <p class="muted">{{ config.description | trim }}</p>
+    {%- endif %}
+    <p class="links">
+      {%- if config.extra.copy_rx_github %}
+      <a href="{{ config.extra.copy_rx_github }}">GitHub</a>
+      {%- endif %}
+      {%- if config.extra.copy_rx_email %}
+      <a href="mailto:{{ config.extra.copy_rx_email }}">Email</a>
+      {%- endif %}
+      <span>{{ total }} 篇文章</span>
+    </p>
+  </div>
+</section>
+
+{#- Posts come sorted newest first, so each new year opens a group. -#}
+{%- set_global prev_year = 0 %}
+{%- for p in blog.pages %}
+{%- if p.extra.draft is defined and p.extra.draft == false and p.year != prev_year %}
+{%- set_global prev_year = p.year %}
+{%- set_global n = 0 %}
+{%- for q in blog.pages %}
+  {%- if q.extra.draft is defined and q.extra.draft == false and q.year == p.year %}{% set_global n = n + 1 %}{% endif %}
+{%- endfor %}
+<section class="group">
+  <h2 class="group-head"><span class="dot" aria-hidden="true"></span>{{ p.year }}<span class="count">{{ n }} 篇</span></h2>
+  <ul class="rows">
+    {%- for q in blog.pages %}
+    {%- if q.extra.draft is defined and q.extra.draft == false and q.year == p.year %}
+    <li class="row">
+      <a class="row-title" href="{{ q.permalink | safe }}">{{ q.title }}</a>
+      {%- if q.extra.tags is defined and q.extra.tags | length > 0 %}
+      <span class="tags"><span class="tag tag-main">{{ q.extra.tags | first }}</span></span>
+      {%- endif %}
+      <time class="row-date" datetime="{{ q.date }}">{{ q.date | date(format="%m-%d") }}</time>
+    </li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+{%- endfor %}
+
+{%- if total == 0 %}
+<p class="muted">还没有公开的文章。</p>
+{%- endif %}
+{% endblock content %}

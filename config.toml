@@ -9,7 +9,7 @@ description = " "
 default_language = "zh"
 
 # The site theme to use.
-theme = "liquidweb"
+theme = "copy_rx"
 
 # For overriding the default output directory `public`, set it to another value (e.g.: "docs")
 output_dir = "public"
@@ -161,8 +161,9 @@ style = "inline"
 theme = "catppuccin-mocha"
 
 # 2. If you want light/dark themes, use the 2 fields below instead. See the syntax highlighting page for the possible choices.
-light_theme = ""
-dark_theme = ""
+# (Leave them commented out when `theme` is set: Zola 0.23+ rejects setting both, even as empty strings.)
+# light_theme = ""
+# dark_theme = ""
 
 # A list of files for additional JSON TextMate grammars
 extra_grammars = []

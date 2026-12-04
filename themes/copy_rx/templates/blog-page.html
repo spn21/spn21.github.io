@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{% if page.extra.draft is defined and page.extra.draft == false %}{{ page.title }}{% else %}未公开{% endif %} | {{ config.title }}{% endblock title %}
+
+{% block description %}
+{%- if page.extra.draft is defined and page.extra.draft == false -%}
+  {%- if page.extra.cover_sentence is defined and page.extra.cover_sentence | trim != "" -%}
+    {{ page.extra.cover_sentence | trim }}
+  {%- else -%}
+    {{ page.content | striptags | trim | truncate(length=140) }}
+  {%- endif -%}
+{%- else -%}
+  这篇文章还是草稿，暂未公开。
+{%- endif -%}
+{% endblock description %}
+
+{% block content %}
+{%- if page.extra.draft is defined and page.extra.draft == false %}
+<article>
+  <header class="post-head">
+    <h1>{{ page.title }}</h1>
+    <div class="post-meta">
+      <span>
+        {%- if page.date %}<time datetime="{{ page.date }}">{{ page.date }}</time>{% endif %}
+        {%- if page.reading_time %} · 约 {{ page.reading_time }} 分钟{% endif -%}
+      </span>
+      {%- if page.extra.tags is defined and page.extra.tags | length > 0 %}
+      <span class="tags">
+        {%- for t in page.extra.tags %}
+        <span class="tag{% if loop.first %} tag-main{% endif %}">{{ t }}</span>
+        {%- endfor %}
+      </span>
+      {%- endif %}
+    </div>
+  </header>
+
+  {%- if page.toc | length > 0 %}
+  <details class="toc">
+    <summary>目录</summary>
+    <ol>
+      {%- for h in page.toc %}
+      <li><a href="#{{ h.id }}">{{ h.title }}</a>
+        {%- if h.children | length > 0 %}
+        <ol>
+          {%- for c in h.children %}
+          <li><a href="#{{ c.id }}">{{ c.title }}</a></li>
+          {%- endfor %}
+        </ol>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </details>
+  {%- endif %}
+
+  <div class="prose">
+    {{ page.content | safe }}
+  </div>
+
+  <nav class="post-foot">
+    <a href="{{ get_url(path='@/categories.md') }}">← 返回分类</a>
+  </nav>
+</article>
+{%- else %}
+<header class="page-head">
+  <h1>文章未公开</h1>
+  <p class="muted">这篇文章还是草稿，暂未公开。</p>
+</header>
+<p><a class="accent" href="{{ get_url(path='@/_index.md') }}">← 返回首页</a></p>
+{%- endif %}
+{% endblock content %}
